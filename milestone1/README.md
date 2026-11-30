@@ -49,3 +49,9 @@ in package.json do:
   then do npm install
 
   for testing add import { beforeEach ,afterEach, describe, expect, it, jest } from "@jest/globals"; at the top to fix errors
+
+  make new branch or switch to it:
+  git checkout -b your-branch-name
+
+  push to branch instead of main:
+  git push -u origin your-branch-name
