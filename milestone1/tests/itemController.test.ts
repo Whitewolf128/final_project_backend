@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { HTTP_STATUS } from "../src/constants/httpConstants";
-import * as itemController from "../src/api/v1/controllers/itemController";
+import * as itemController from "../src/api/v1/controllers/characterController";
 import * as itemService from "../src/api/v1/services/characterService";
 import { Item } from "../src/api/v1/models/characterModel"; 
 import { mock } from "node:test";
