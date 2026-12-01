@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
-import * as itemService from "../services/itemService";
-import { Item } from "../models/itemModel";
+import * as itemService from "../services/characterService";
+import { Item } from "../models/characterModel";
 
 /**
  * Manages requests and reponses to retrieve all Items
