@@ -1,6 +1,5 @@
 import Joi from "joi";
 import { RequestSchema } from "../middleware/validate";
-import { application } from "express";
 
 /**
  * Status schema organised by request type
@@ -64,6 +63,8 @@ export const characterSchemas: Record<string, RequestSchema> = {
                 "number.empty": "ID cannot be empty",
                 "any.required": "ID is required"
             }),
+        }),
+        body: Joi.object({
             name: Joi.string().optional().min(3).messages({
                 "any.required": "name is required",
                 "string.empty": "name cannot be empty",

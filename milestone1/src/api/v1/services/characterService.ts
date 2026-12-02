@@ -47,7 +47,7 @@ export const createCharacter = async (characterData: {
         id: characterData.id,
         name: characterData.name,
         type: characterData.type,
-        plantOrZombie: characterData.type,
+        plantOrZombie: characterData.plantOrZombie,
         rarity: characterData.rarity,
         element: characterData.element,
         level: characterData.level,
@@ -109,13 +109,13 @@ export const getCharacterById = async (id: number): Promise<Character> => {
     const doc: DocumentSnapshot | null = await getDocumentById(COLLECTION, id.toString());
 
     if (!doc) {
-        throw new Error(`Loan with ID ${id} not found`);
+        throw new Error(`Character with ID ${id} not found`);
     }
 
     const data: DocumentData | undefined = doc.data();
     const Character: Character = {
-        id: doc.id,
         ...data,
+        id: Number(doc.id),
         createdAt: data?.createdAt instanceof Timestamp
             ? data.createdAt.toDate()
             : data?.createdAt,

@@ -1,4 +1,13 @@
 import request, { Response } from "supertest";
+import { describe, expect, it, jest } from "@jest/globals";
+
+jest.mock("../src/api/v1/controllers/characterController", () => ({
+    getAllCharactersController: jest.fn(),
+    createCharacterController: jest.fn(),
+    updateCharacterController: jest.fn(),
+    deleteCharacterController: jest.fn(),
+    getCharacterByIdController: jest.fn(),
+}));
 
 import app from "../src/app";
 
