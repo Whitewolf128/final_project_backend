@@ -18,6 +18,7 @@ export const getAllCharactersController = async (
         const characters: Character[] = await characterService.getAllCharacter();
         res.status(HTTP_STATUS.OK).json({
             message: "Characters retrieved successfully",
+            count: characters.length,
             data: characters,
         });
     } catch (error: unknown) {

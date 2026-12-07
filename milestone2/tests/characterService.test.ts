@@ -1,6 +1,15 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
-import type { DocumentSnapshot } from "firebase-admin/firestore";
-import { getDocumentById } from "../src/api/v1/repositories/firestoreRepository";
+import type {
+    DocumentSnapshot,
+    QuerySnapshot,
+} from "firebase-admin/firestore";
+import {
+    createDocument,
+    deleteDocument,
+    getDocumentById,
+    getDocuments,
+    updateDocument,
+} from "../src/api/v1/repositories/firestoreRepository";
 import {
     createCharacter,
     deleteCharacters,
@@ -31,32 +40,82 @@ const validCharacter = {
     rating: 4.25,
 };
 
+const makeSnapshot = (
+    id: string,
+    data: Record<string, unknown>,
+): DocumentSnapshot => ({
+    id,
+    data: () => data,
+} as unknown as DocumentSnapshot);
+
 afterEach(() => {
     jest.clearAllMocks();
 });
 
 describe("character service", () => {
-    it("creates, retrieves, updates, and deletes a character", async () => {
+    it("persists a new character in Firestore using its ID as the document ID", async () => {
         const created = await createCharacter(validCharacter);
 
+        expect(createDocument).toHaveBeenCalledWith(
+            "characters",
+            expect.objectContaining({
+                ...validCharacter,
+                createdAt: expect.any(Date),
+                updatedAt: expect.any(Date),
+            }),
+            validCharacter.id.toString(),
+        );
         expect(created.plantOrZombie).toBe("Plant");
         expect(typeof created.createdAt.getTime()).toBe("number");
         expect(typeof created.updatedAt.getTime()).toBe("number");
-        expect(await getAllCharacter()).toContainEqual(created);
+    });
+
+    it("retrieves characters from Firestore", async () => {
+        const snapshot = makeSnapshot("987654", {
+            ...validCharacter,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+        });
+        jest.mocked(getDocuments).mockResolvedValue({
+            docs: [snapshot],
+        } as unknown as QuerySnapshot);
+
+        const characters = await getAllCharacter();
+
+        expect(getDocuments).toHaveBeenCalledWith("characters");
+        expect(characters).toHaveLength(1);
+        expect(characters[0]).toMatchObject(validCharacter);
+    });
+
+    it("updates and deletes a character in Firestore", async () => {
+        const snapshot = makeSnapshot("987654", {
+            ...validCharacter,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+        });
+        jest.mocked(getDocumentById).mockResolvedValue(snapshot);
 
         const updated = await updateCharacter(validCharacter.id, {
-            ...validCharacter,
             name: "Updated Peashooter",
         });
 
+        expect(updateDocument).toHaveBeenCalledWith(
+            "characters",
+            validCharacter.id.toString(),
+            expect.objectContaining({ name: "Updated Peashooter" }),
+        );
         expect(updated.name).toBe("Updated Peashooter");
-        expect(updated.updatedAt.getTime()).toBeGreaterThanOrEqual(created.updatedAt.getTime());
 
         await deleteCharacters(validCharacter.id);
-        expect(await getAllCharacter()).not.toContainEqual(updated);
+        expect(deleteDocument).toHaveBeenCalledWith(
+            "characters",
+            validCharacter.id.toString(),
+        );
     });
 
     it("throws when updating or deleting an unknown character", async () => {
+        jest.mocked(getDocumentById).mockResolvedValue(null);
+
         await expect(updateCharacter(987655, validCharacter)).rejects.toThrow(
             "Character with ID 987655 not found"
         );
@@ -74,10 +133,11 @@ describe("character service", () => {
     });
 
     it("maps a Firestore document into a character", async () => {
-        const snapshot = {
-            id: "987657",
-            data: () => ({ ...validCharacter, createdAt: new Date() }),
-        } as unknown as DocumentSnapshot;
+        const snapshot = makeSnapshot("987657", {
+            ...validCharacter,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+        });
         jest.mocked(getDocumentById).mockResolvedValue(snapshot);
 
         const character = await getCharacterById(987657);

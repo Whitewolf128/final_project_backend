@@ -47,7 +47,7 @@ export const createDocument = async <T>(
 
         if (id) {
             docRef = db.collection(collectionName).doc(id);
-            await docRef.set(data);
+            await docRef.create(data);
         } else {
             docRef = await db.collection(collectionName).add(data);
         }

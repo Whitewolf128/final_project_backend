@@ -13,15 +13,14 @@ import {
     deleteDocument,
 } from "../repositories/firestoreRepository";
 const COLLECTION = "characters";
-// In-memory storage for demo purposes
-const characters: Character[] = [];
 
 /**
  * Retrieves all characters from storage
  * @returns Array of all characters
  */
 export const getAllCharacter = async (): Promise<Character[]> => {
-    return structuredClone(characters);
+    const snapshot: QuerySnapshot = await getDocuments(COLLECTION);
+    return snapshot.docs.map((doc) => mapCharacter(doc));
 };
 
 /**
@@ -42,7 +41,6 @@ export const createCharacter = async (characterData: {
     role: string;
     rating: number;
 }): Promise<Character> => {
-    // create a new item with a non generated id
     const newCharacter: Character = {
         id: characterData.id,
         name: characterData.name,
@@ -59,8 +57,11 @@ export const createCharacter = async (characterData: {
         updatedAt: new Date(),
     };
 
-    characters.push(newCharacter);
-
+    await createDocument<Character>(
+        COLLECTION,
+        newCharacter,
+        newCharacter.id.toString(),
+    );
     return structuredClone(newCharacter);
 };
 
@@ -73,21 +74,22 @@ export const createCharacter = async (characterData: {
  */
 export const updateCharacter = async (
     id: number,
-    characterData: Pick<Character, "name" | "type" | "plantOrZombie" | "rarity" | "element" | "level" | "mastery" | "owned" | "role" | "rating">
+    characterData: Partial<Pick<Character, "name" | "type" | "plantOrZombie" | "rarity" | "element" | "level" | "mastery" | "owned" | "role" | "rating">>
 ): Promise<Character> => {
-    const index: number = characters.findIndex((character: Character) => character.id === id);
-
-    if (index === -1) {
-        throw new Error(`Character with ID ${id} not found`);
-    }
-
-    characters[index] = {
-        ...characters[index],
+    const character = await getCharacterById(id);
+    const updatedAt = new Date();
+    const updatedCharacter: Character = {
+        ...character,
         ...characterData,
-        updatedAt: new Date(),
+        updatedAt,
     };
 
-    return structuredClone(characters[index]);
+    await updateDocument<Character>(COLLECTION, id.toString(), {
+        ...characterData,
+        updatedAt,
+    });
+
+    return structuredClone(updatedCharacter);
 };
 
 /**
@@ -96,13 +98,8 @@ export const updateCharacter = async (
  * @throws Error if character with given ID is not found
  */
 export const deleteCharacters = async (id: number): Promise<void> => {
-    const index: number = characters.findIndex((character: Character) => character.id === id);
-
-    if (index === -1) {
-        throw new Error(`Character with ID ${id} not found`);
-    }
-
-    characters.splice(index, 1);
+    await getCharacterById(id);
+    await deleteDocument(COLLECTION, id.toString());
 };
 
 export const getCharacterById = async (id: number): Promise<Character> => {
@@ -112,14 +109,23 @@ export const getCharacterById = async (id: number): Promise<Character> => {
         throw new Error(`Character with ID ${id} not found`);
     }
 
+    return structuredClone(mapCharacter(doc));
+};
+
+const mapCharacter = (doc: DocumentSnapshot): Character => {
     const data: DocumentData | undefined = doc.data();
-    const Character: Character = {
+    if (!data) {
+        throw new Error(`Character with ID ${doc.id} has no data`);
+    }
+
+    return {
         ...data,
         id: Number(doc.id),
-        createdAt: data?.createdAt instanceof Timestamp
+        createdAt: data.createdAt instanceof Timestamp
             ? data.createdAt.toDate()
-            : data?.createdAt,
-    } as unknown as Character;
-
-    return structuredClone(Character);
+            : data.createdAt,
+        updatedAt: data.updatedAt instanceof Timestamp
+            ? data.updatedAt.toDate()
+            : data.updatedAt,
+    } as Character;
 };

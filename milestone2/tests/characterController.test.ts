@@ -50,6 +50,7 @@ describe("Character Controller", () => {
             expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.OK);
             expect(mockRes.json).toHaveBeenCalledWith({
                 message: "Characters retrieved successfully",
+                count: mockCharacters.length,
                 data: mockCharacters,
             });
         });
