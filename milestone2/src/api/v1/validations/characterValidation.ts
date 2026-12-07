@@ -1,6 +1,71 @@
 import Joi from "joi";
 import { RequestSchema } from "../middleware/validate";
 
+// Your actual Joi validation schema
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     Character:
+ *       type: object
+ *       required:
+ *         - id
+ *         - name
+ *         - type
+ *         - plantOrZombie
+ *         - rarity
+ *         - element
+ *         - level
+ *         - mastery
+ *         - owned
+ *         - role
+ *         - rating
+ *       properties:
+ *         id:
+ *           type: number
+ *           description: Unique identifier for the character
+ *           example: 97
+ *         name:
+ *           type: string
+ *           description: the name of the character
+ *           example: "Goalie-Star"
+ *         type:
+ *           type: string
+ *           description: the character type they belong too
+ *           example: "All-Star"
+ *         plantOrZombie:
+ *           type: string
+ *           description: is it a plant or a zombie
+ *           example: "Zombie"
+ *         rarity:
+ *           type: string
+ *           description: How rare is it
+ *           example: "Rare"
+ *         element:
+ *           type: string
+ *           description: Does its primary have a special effect.
+ *           example: "Ice"
+ *         level:
+ *           type: number
+ *           description: the level of the character
+ *           example: 52
+ *         mastery:
+ *           type: string
+ *           description: What rank the character has
+ *           example: "Gem"
+ *         owned:
+ *           type: boolean
+ *           description: Do you own this character
+ *           example: True
+ *         role:
+ *           type: string
+ *           description: What is the primary role of this character.
+ *           example: "Tank"
+ *         rating:
+ *           type: number
+ *           description: How do you rank how fun and easy this character is.
+ *           example: 4.25  
+ */
 /**
  * Status schema organised by request type
  */

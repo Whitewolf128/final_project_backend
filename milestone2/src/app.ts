@@ -1,7 +1,7 @@
 // import the express application and type definition
 import express, { Express } from "express";
 import morgan from "morgan";
-
+import setupSwagger from "../config/swagger";
 import router from "./api/v1/routes/characterRoutes";
 
 // initialize the express application
@@ -48,5 +48,7 @@ app.get("/api/v1/health", (req, res) => {
 app.use("/api/v1/characters", router);
 
 // Route Imports END
+// Setup Swagger
+setupSwagger(app);
 
 export default app;

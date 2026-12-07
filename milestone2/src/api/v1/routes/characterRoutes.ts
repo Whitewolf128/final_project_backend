@@ -5,11 +5,179 @@ import { characterSchemas } from "../validations/characterValidation";
 
 const router: Router = express.Router();
 
-// "/api/v1/items" prefixes all below routes
-router.get("/", characterController.getAllCharactersController);
-router.post("/", validateRequest(characterSchemas.create), characterController.createCharacterController);
-router.put("/:id", validateRequest(characterSchemas.update), characterController.updateCharacterController);
-router.delete("/:id", characterController.deleteCharacterController);
-router.get("/:id", characterController.getCharacterByIdController);
+// "/api/v1/characters" prefixes all below routes
 
+router.get("/", characterController.getAllCharactersController);
+// API doc 1: GET character endpoint with request parameters
+/**
+ * @openapi
+ * /characters
+ *   get:
+ *     summary: Retrieve all characters(Admins, officers, managers only)
+ *     tags: [Character]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: number
+ *         description: Unique ID of the character to retrieve
+ *     responses:
+ *       '200':
+ *         description: Successfully retrieved character details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 character:
+ *                   $ref: '#/components/schemas/character'
+ *       '401':
+ *         description: Unauthorized - Missing or invalid token
+ *       '403':
+ *         description: Forbidden - Admin access required
+ *       '404':
+ *         description: character not found
+ *       '500':
+ *         description: INTERNAL SERVER ERROR
+ */
+router.post("/", validateRequest(characterSchemas.create), characterController.createCharacterController);
+// API doc 2: Post character endpoint with request parameters
+/**
+ * @openapi
+ *  /characters
+ *   post:
+ *     summary: create a character(Admin, manager, and officer only)
+ *     tags: [Character]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: number
+ *         description: Unique ID of the character to retrieve
+ *          Unique: No Duplicate IDs
+ *       responses:
+ *       '200':
+ *         description: Successfully retrieved character details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 character:
+ *                   $ref: '#/components/schemas/character'
+ *       '401':
+ *         description: Unauthorized - Missing or invalid token
+ *       '403':
+ *         description: Forbidden - Admin access required
+ *       '404':
+ *         description: character not found
+ *       '500':
+ *         description: INTERNAL SERVER ERROR
+ */
+router.put("/:id", validateRequest(characterSchemas.update), characterController.updateCharacterController);
+// API doc 3: PUT character endpoint with request parameters
+/**
+ * @openapi
+ * /character/:id:
+ *   update:
+ *     summary: update a character by ID (Admin, manager, and officer only)
+ *     tags: [Character]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: number
+ *         description: Unique ID of the character to retrieve
+ *     responses:
+ *       '200':
+ *         description: Successfully retrieved character details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 character:
+ *                   $ref: '#/components/schemas/character'
+ *       '401':
+ *         description: Unauthorized - Missing or invalid token
+ *       '403':
+ *         description: Forbidden - Admin access required
+ *       '404':
+ *         description: character not found
+ */
+router.delete("/:id", characterController.deleteCharacterController);
+/**
+ * @openapi
+ * /character/:id:
+ *   delete:
+ *     summary: delete a character by ID (Admin, manager, and officer only)
+ *     tags: [Character]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: number
+ *         description: Unique ID of the character to retrieve
+ *     responses:
+ *       '200':
+ *         description: Successfully retrieved character details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 character:
+ *                   $ref: '#/components/schemas/character'
+ *       '401':
+ *         description: Unauthorized - Missing or invalid token
+ *       '403':
+ *         description: Forbidden - Admin access required
+ *       '404':
+ *         description: character not found
+ */
+router.get("/:id", characterController.getCharacterByIdController);
+/**
+ * @openapi
+ * /character/:id:
+ *   get:
+ *     summary: Retrieve a character by ID (Admin, manager, and officer only)
+ *     tags: [Character]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: number
+ *         description: Unique ID of the character to retrieve
+ *     responses:
+ *       '200':
+ *         description: Successfully retrieved character details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 character:
+ *                   $ref: '#/components/schemas/character'
+ *       '401':
+ *         description: Unauthorized - Missing or invalid token
+ *       '403':
+ *         description: Forbidden - Admin access required
+ *       '404':
+ *         description: character not found
+ */
 export default router;
