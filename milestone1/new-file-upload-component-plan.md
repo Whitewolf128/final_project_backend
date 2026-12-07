@@ -1,6 +1,6 @@
-https://dev.to/jakaria/file-upload-api-with-multer-12hc
-https://dev.to/hexshift/a-complete-guide-to-handling-file-uploads-with-multer-in-nodejs-4iig - for validation and size restrictions -- although it is not working right now
+https://www.davebernhard.com/blog/pretty-file-upload-in-react 
 
+note this blog does not exist anymore so the code here is the final instance from it.
 * What component I chose?
 Multer for File Uploads: Allows users to upload files, such as images or documents, with validation and size restrictions.
 
@@ -8,7 +8,7 @@ Multer for File Uploads: Allows users to upload files, such as images or documen
 I chose it in case you want to upload either a lyric of your favourite song .html from that album or maybe a picture of the album to show where it came from to help others look for it.
 
 *** 2-3 ways to integrate it.
-from dev site:
+from dave site:
     1. installs:
 
     npm install express multer
