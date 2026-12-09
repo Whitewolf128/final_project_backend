@@ -5,6 +5,7 @@ jest.mock("../src/api/v1/controllers/characterController", () => ({
     getAllCharactersController: jest.fn(),
     createCharacterController: jest.fn(),
     updateCharacterController: jest.fn(),
+    rateCharacterController: jest.fn(),
     deleteCharacterController: jest.fn(),
     getCharacterByIdController: jest.fn(),
 }));

@@ -55,3 +55,10 @@ in package.json do:
 
   push to branch instead of main:
   git push -u origin your-branch-name
+
+  *TO START BOTH SERVERS:
+  **For Backend:
+    npm start
+  ***Then open a new terminal for bash:
+  ****For Frontend:
+    npm run dev
