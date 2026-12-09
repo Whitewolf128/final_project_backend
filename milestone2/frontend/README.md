@@ -27,15 +27,16 @@ The frontend does not connect to Firebase directly.
 
 ## Rating API
 
-The app loads characters from `GET /api/v1/characters/`. Selecting a star sends
-the chosen integer rating to:
+The app loads characters from `GET /api/v1/characters/`. Selecting a quarter
+star sends the chosen rating, from 0.25 to 5, to:
 
 ```http
 PATCH /api/v1/characters/:id/rating
 Content-Type: application/json
 
-{"rating": 4}
+{"rating": 4.25}
 ```
 
-Ratings must be from 1 to 5. The frontend displays the updated rating after the
-backend confirms the save; failed requests are shown as errors.
+Ratings are rounded to two decimal places by the backend. The frontend displays
+the updated rating after the backend confirms the save; failed requests are
+shown as errors.

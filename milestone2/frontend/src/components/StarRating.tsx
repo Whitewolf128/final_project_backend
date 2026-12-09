@@ -16,8 +16,7 @@ export function StarRating({
   onRate,
 }: StarRatingProps) {
   const [hoverRating, setHoverRating] = useState(0)
-  const selectedRating = Math.round(rating)
-  const displayRating = hoverRating || selectedRating
+  const displayRating = hoverRating || rating
 
   return (
     <div
@@ -34,26 +33,32 @@ export function StarRating({
         }
       }}
     >
-      {Array.from({ length: STAR_COUNT }, (_, index) => {
-        const star = index + 1
-        const isSelected = star <= selectedRating
+      {Array.from({ length: STAR_COUNT * 4 }, (_, index) => {
+        const value = (index + 1) / 4
+        const quarter = index % 4
 
         return (
           <button
-            className={`star-button${star <= displayRating ? ' is-active' : ''}`}
-            key={star}
+            className={`star-button${value <= displayRating ? ' is-active' : ''}`}
+            key={value}
             type="button"
-            aria-label={`Rate ${name} ${star} out of ${STAR_COUNT} stars`}
-            aria-pressed={isSelected}
+            aria-label={`Rate ${name} ${value} out of ${STAR_COUNT} stars`}
+            aria-pressed={value <= rating}
             disabled={disabled}
-            onMouseEnter={() => setHoverRating(star)}
-            onFocus={() => setHoverRating(star)}
+            onMouseEnter={() => setHoverRating(value)}
+            onFocus={() => setHoverRating(value)}
             onClick={() => {
               setHoverRating(0)
-              onRate(star)
+              onRate(value)
             }}
           >
-            ★
+            <span
+              className={
+                quarter === 0 ? 'star-glyph' : `star-glyph is-quarter-${quarter}`
+              }
+            >
+              ★
+            </span>
           </button>
         )
       })}

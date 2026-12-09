@@ -183,11 +183,11 @@ export const characterSchemas: Record<string, RequestSchema> = {
             }),
         }),
         body: Joi.object({
-            rating: Joi.number().integer().min(1).max(5).required().messages({
+            rating: Joi.number().precision(2).min(0.25).max(5).required().messages({
                 "any.required": "rating is required",
-                "number.min": "rating must be between 1 and 5",
-                "number.max": "rating must be between 1 and 5",
-                "number.integer": "rating must be a whole number",
+                "number.min": "rating must be between 0.25 and 5",
+                "number.max": "rating must be between 0.25 and 5",
+                "number.precision": "rating must have no more than two decimal places",
             }),
         }),
     },

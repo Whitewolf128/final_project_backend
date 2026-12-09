@@ -102,15 +102,21 @@ describe("character request validation", () => {
     });
 
     describe("rate", () => {
-        it("accepts integer ratings from one through five", () => {
-            [1, 3, 5].forEach((rating) => {
+        it("accepts and rounds ratings to two decimal places", () => {
+            [0.25, 0.75, 2.5, 4.25, 4.99, 5].forEach((rating) => {
                 const { error } = characterSchemas.rate.body!.validate({ rating });
                 expect(error).toBeUndefined();
             });
+
+            const { error, value } = characterSchemas.rate.body!.validate({
+                rating: 2.256,
+            });
+            expect(error).toBeUndefined();
+            expect(value.rating).toBe(2.26);
         });
 
-        it("rejects ratings outside the five-star integer range", () => {
-            [0, 6, 2.5].forEach((rating) => {
+        it("rejects ratings outside the supported range", () => {
+            [0, 0.24, 5.01].forEach((rating) => {
                 const { error } = characterSchemas.rate.body!.validate({ rating });
                 expect(error).toBeDefined();
             });
