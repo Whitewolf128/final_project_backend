@@ -9,6 +9,7 @@ jest.mock("../src/api/v1/services/characterService", () => ({
     getAllCharacter: jest.fn(),
     createCharacter: jest.fn(),
     updateCharacter: jest.fn(),
+    rateCharacter: jest.fn(),
     deleteCharacters: jest.fn(),
     getCharacterById: jest.fn(),
 }));
@@ -79,6 +80,34 @@ describe("Character Controller", () => {
             expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.OK);
             expect(mockRes.json).toHaveBeenCalledWith({
                 message: "Character updated successfully",
+                data: updatedCharacter,
+            });
+        });
+    });
+
+    describe("rateCharacter", () => {
+        it("persists the selected star rating for the character", async () => {
+            const updatedCharacter = {
+                id: 42,
+                name: "Peashooter",
+                rating: 4,
+            } as Character;
+            mockReq.params = { id: "42" };
+            mockReq.body = { rating: 4 };
+            (characterService.updateCharacter as jest.Mock).mockReturnValue(updatedCharacter);
+
+            await characterController.rateCharacterController(
+                mockReq as Request,
+                mockRes as Response,
+                mockNext
+            );
+
+            expect(characterService.updateCharacter).toHaveBeenCalledWith(42, {
+                rating: 4,
+            });
+            expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.OK);
+            expect(mockRes.json).toHaveBeenCalledWith({
+                message: "Character rating updated successfully",
                 data: updatedCharacter,
             });
         });

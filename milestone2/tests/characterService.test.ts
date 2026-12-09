@@ -97,14 +97,20 @@ describe("character service", () => {
 
         const updated = await updateCharacter(validCharacter.id, {
             name: "Updated Peashooter",
+            rating: 5,
         });
 
         expect(updateDocument).toHaveBeenCalledWith(
             "characters",
             validCharacter.id.toString(),
-            expect.objectContaining({ name: "Updated Peashooter" }),
+            expect.objectContaining({
+                name: "Updated Peashooter",
+                rating: 5,
+                updatedAt: expect.any(Date),
+            }),
         );
         expect(updated.name).toBe("Updated Peashooter");
+        expect(updated.rating).toBe(5);
 
         await deleteCharacters(validCharacter.id);
         expect(deleteDocument).toHaveBeenCalledWith(

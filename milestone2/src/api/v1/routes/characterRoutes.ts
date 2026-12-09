@@ -81,6 +81,43 @@ router.post("/", validateRequest(characterSchemas.create), characterController.c
  *         description: INTERNAL SERVER ERROR
  */
 router.put("/:id", validateRequest(characterSchemas.update), characterController.updateCharacterController);
+router.patch(
+    "/:id/rating",
+    validateRequest(characterSchemas.rate),
+    characterController.rateCharacterController
+);
+/**
+ * @openapi
+ * /characters/{id}/rating:
+ *   patch:
+ *     summary: Set a character's fun rating
+ *     tags: [Character]
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [rating]
+ *             properties:
+ *               rating:
+ *                 type: integer
+ *                 minimum: 1
+ *                 maximum: 5
+ *                 description: Number of stars
+ *     responses:
+ *       '200':
+ *         description: Character rating saved
+ *       '400':
+ *         description: Invalid character ID or rating
+ */
 // API doc 3: PUT character endpoint with request parameters
 /**
  * @openapi

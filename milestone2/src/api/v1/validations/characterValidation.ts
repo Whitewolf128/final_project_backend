@@ -174,4 +174,21 @@ export const characterSchemas: Record<string, RequestSchema> = {
             })
         }),
     },
+
+    rate: {
+        params: Joi.object({
+            id: Joi.number().positive().integer().required().min(1).messages({
+                "number.empty": "ID cannot be empty",
+                "any.required": "ID is required",
+            }),
+        }),
+        body: Joi.object({
+            rating: Joi.number().integer().min(1).max(5).required().messages({
+                "any.required": "rating is required",
+                "number.min": "rating must be between 1 and 5",
+                "number.max": "rating must be between 1 and 5",
+                "number.integer": "rating must be a whole number",
+            }),
+        }),
+    },
 };

@@ -8,6 +8,7 @@ jest.mock("../src/api/v1/controllers/characterController", () => ({
     getAllCharactersController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.OK).send()),
     createCharacterController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.CREATED).send()),
     updateCharacterController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.OK).send()),
+    rateCharacterController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.OK).send()),
     deleteCharacterController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.OK).send()),
     getCharacterByIdController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.OK).send()),
 }));
@@ -61,6 +62,26 @@ describe("Character Routes", () => {
 
             await request(app).put("/api/v1/characters/1").send(mockCharacters);
             expect(characterController.updateCharacterController).toHaveBeenCalled();
+        });
+    });
+
+    describe("PATCH /api/v1/characters/:id/rating", () => {
+        it("should call rateCharacter controller with a valid five-star rating", async () => {
+            await request(app)
+                .patch("/api/v1/characters/1/rating")
+                .send({ rating: 5 })
+                .expect(HTTP_STATUS.OK);
+
+            expect(characterController.rateCharacterController).toHaveBeenCalled();
+        });
+
+        it("should reject a rating outside the one-to-five star range", async () => {
+            await request(app)
+                .patch("/api/v1/characters/1/rating")
+                .send({ rating: 6 })
+                .expect(HTTP_STATUS.BAD_REQUEST);
+
+            expect(characterController.rateCharacterController).not.toHaveBeenCalled();
         });
     });
 

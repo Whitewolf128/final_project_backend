@@ -100,4 +100,20 @@ describe("character request validation", () => {
             expect(invalidBody.error).toBeDefined();
         });
     });
+
+    describe("rate", () => {
+        it("accepts integer ratings from one through five", () => {
+            [1, 3, 5].forEach((rating) => {
+                const { error } = characterSchemas.rate.body!.validate({ rating });
+                expect(error).toBeUndefined();
+            });
+        });
+
+        it("rejects ratings outside the five-star integer range", () => {
+            [0, 6, 2.5].forEach((rating) => {
+                const { error } = characterSchemas.rate.body!.validate({ rating });
+                expect(error).toBeDefined();
+            });
+        });
+    });
 });

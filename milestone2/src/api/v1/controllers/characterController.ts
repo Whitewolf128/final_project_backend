@@ -115,6 +115,27 @@ export const updateCharacterController = async (
     }
 };
 
+export const rateCharacterController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const id = Number(req.params.id);
+        const { rating } = req.body as { rating: number };
+        const updatedCharacter = await characterService.updateCharacter(id, {
+            rating,
+        });
+
+        res.status(HTTP_STATUS.OK).json({
+            message: "Character rating updated successfully",
+            data: updatedCharacter,
+        });
+    } catch (error: unknown) {
+        next(error);
+    }
+};
+
 /**
  * Manages requests and reponses to delete an Item
  * @param req - The express Request
