@@ -74,7 +74,7 @@ export const createCharacter = async (characterData: {
  */
 export const updateCharacter = async (
     id: number,
-    characterData: Partial<Pick<Character, "name" | "type" | "plantOrZombie" | "rarity" | "element" | "level" | "mastery" | "owned" | "role" | "rating">>
+    characterData: Partial<Pick<Character, "name" | "type" | "plantOrZombie" | "rarity" | "element" | "level" | "mastery" | "owned" | "role" | "rating" | "photoUrl">>
 ): Promise<Character> => {
     const character = await getCharacterById(id);
     const updatedAt = new Date();

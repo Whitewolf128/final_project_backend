@@ -13,6 +13,7 @@ export interface Character {
     owned: boolean;
     role: string;
     rating: number;
+    photoUrl?: string;
     createdAt: Date;
     updatedAt: Date;
 }

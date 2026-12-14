@@ -3,6 +3,7 @@ import express, { Express } from "express";
 import morgan from "morgan";
 import setupSwagger from "../config/swagger";
 import router from "./api/v1/routes/characterRoutes";
+import uploadRouter from "./api/v1/routes/uploadRouter";
 
 // initialize the express application
 const app: Express = express();
@@ -46,6 +47,7 @@ app.get("/api/v1/health", (req, res) => {
 // Route Imports START
 // "/api/v1/items" will prefix all item routes
 app.use("/api/v1/characters", router);
+app.use("/api/v1/characters", uploadRouter);
 
 // Route Imports END
 // Setup Swagger

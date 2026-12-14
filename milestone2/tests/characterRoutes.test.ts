@@ -12,6 +12,9 @@ jest.mock("../src/api/v1/controllers/characterController", () => ({
     deleteCharacterController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.OK).send()),
     getCharacterByIdController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.OK).send()),
 }));
+jest.mock("../src/api/v1/services/uploadService", () => ({
+    uploadCharacterPhoto: jest.fn(),
+}));
 
 const validCharacter = {
     id: 1,

@@ -191,4 +191,13 @@ export const characterSchemas: Record<string, RequestSchema> = {
             }),
         }),
     },
+
+    photo: {
+        params: Joi.object({
+            id: Joi.number().positive().integer().required().min(1).messages({
+                "number.empty": "ID cannot be empty",
+                "any.required": "ID is required",
+            }),
+        }),
+    },
 };

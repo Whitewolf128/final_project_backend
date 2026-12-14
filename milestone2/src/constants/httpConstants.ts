@@ -9,6 +9,7 @@ export const HTTP_STATUS = {
 
     // Client error responses
     BAD_REQUEST: 400,
+    PAYLOAD_TOO_LARGE: 413,
     UNAUTHORIZED: 401, // NEW: For authentication errors (invalid token)
     FORBIDDEN: 403, // NEW: For authorization errors (insufficient role)
     NOT_FOUND: 404,

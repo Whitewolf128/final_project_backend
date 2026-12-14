@@ -11,6 +11,7 @@ interface Character {
   element: string
   level: number
   rating: number
+  photoUrl?: string
 }
 
 interface CharactersResponse {
@@ -35,6 +36,9 @@ function App() {
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
   const [savingIds, setSavingIds] = useState<Set<number>>(() => new Set())
+  const [uploadingPhotoIds, setUploadingPhotoIds] = useState<Set<number>>(
+    () => new Set(),
+  )
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -79,7 +83,7 @@ function App() {
     if (!query) return characters
 
     return characters.filter((character) =>
-      `${character.name} ${character.type} ${character.plantOrZombie}`
+      `${character.id} ${character.name} ${character.type} ${character.plantOrZombie}`
         .toLocaleLowerCase()
         .includes(query),
     )
@@ -115,6 +119,45 @@ function App() {
       )
     } finally {
       setSavingIds((current) => {
+        const next = new Set(current)
+        next.delete(id)
+        return next
+      })
+    }
+  }
+
+  async function uploadPhoto(id: number, file: File) {
+    if (uploadingPhotoIds.has(id)) return
+
+    setError(null)
+    setUploadingPhotoIds((current) => new Set(current).add(id))
+
+    try {
+      const formData = new FormData()
+      formData.append('file', file)
+
+      const response = await fetch(`/api/v1/characters/${id}/photo`, {
+        method: 'POST',
+        body: formData,
+      })
+      if (!response.ok) {
+        throw new Error(await getErrorMessage(response))
+      }
+
+      const result = (await response.json()) as CharacterResponse
+      setCharacters((current) =>
+        current.map((character) =>
+          character.id === id ? result.data : character,
+        ),
+      )
+    } catch (requestError: unknown) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : 'Could not upload this photo.',
+      )
+    } finally {
+      setUploadingPhotoIds((current) => {
         const next = new Set(current)
         next.delete(id)
         return next
@@ -171,15 +214,42 @@ function App() {
           <div className="character-grid">
             {visibleCharacters.map((character) => (
               <article className="character-card" key={character.id}>
+                {character.photoUrl && (
+                  <img
+                    className="character-photo"
+                    src={character.photoUrl}
+                    alt={character.name}
+                  />
+                )}
                 <div className="character-heading">
                   <div>
                     <h3>{character.name}</h3>
                     <p className="character-type">
-                      {character.plantOrZombie} · {character.type}
+                      {character.plantOrZombie} · {character.type} {character.id}
                     </p>
                   </div>
                   <span className="character-rarity">{character.rarity}</span>
                 </div>
+
+                <label className="photo-upload">
+                  <span>
+                    {uploadingPhotoIds.has(character.id)
+                      ? 'Uploading photo…'
+                      : character.photoUrl
+                        ? 'Change photo'
+                        : 'Upload photo'}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    disabled={uploadingPhotoIds.has(character.id)}
+                    onChange={(event) => {
+                      const file = event.currentTarget.files?.[0]
+                      if (file) void uploadPhoto(character.id, file)
+                      event.currentTarget.value = ''
+                    }}
+                  />
+                </label>
 
                 <dl className="character-details">
                   <div>

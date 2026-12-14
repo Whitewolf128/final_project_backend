@@ -1,14 +1,28 @@
 // defines imports
-import { Request, Response } from 'express';
-import { handleUploadService } from '../services/uploadService';
+import { NextFunction, Request, Response } from 'express';
+import { HTTP_STATUS } from '../../../constants/httpConstants';
+import { uploadCharacterPhoto } from '../services/uploadService';
 
-// a controller that handles file uploads
-
-export const uploadFile = (req: Request, res: Response) => {
+export const uploadCharacterPhotoController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
   if (!req.file) {
-    return res.status(400).json({ error: 'No file uploaded' });
+    res.status(HTTP_STATUS.BAD_REQUEST).json({ error: 'No photo uploaded.' });
+    return;
   }
 
-  const data = handleUploadService(req.file);
-  res.status(200).json(data);
+  try {
+    const character = await uploadCharacterPhoto(
+      Number(req.params.id),
+      req.file,
+    );
+    res.status(HTTP_STATUS.OK).json({
+      message: 'Character photo uploaded successfully.',
+      data: character,
+    });
+  } catch (error: unknown) {
+    next(error);
+  }
 };

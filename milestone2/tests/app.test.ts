@@ -10,6 +10,10 @@ jest.mock("../src/api/v1/controllers/characterController", () => ({
     getCharacterByIdController: jest.fn(),
 }));
 
+jest.mock("../src/api/v1/services/uploadService", () => ({
+    uploadCharacterPhoto: jest.fn(),
+}));
+
 import app from "../src/app";
 
 describe("GET /", () => {
@@ -33,5 +37,23 @@ describe("GET /api/v1/health", () => {
         expect(response.body).toHaveProperty("uptime");
         expect(response.body).toHaveProperty("timestamp");
         expect(response.body).toHaveProperty("version");
+    });
+});
+
+describe("POST /api/v1/characters/:id/photo", () => {
+    it("should return 400 when no photo is provided", async () => {
+        const response: Response = await request(app)
+            .post("/api/v1/characters/17/photo");
+
+        expect(response.status).toBe(400);
+        expect(response.body.error).toBe("No photo uploaded.");
+    });
+
+    it("should reject an invalid character ID", async () => {
+        const response: Response = await request(app)
+            .post("/api/v1/characters/not-a-number/photo");
+
+        expect(response.status).toBe(400);
+        expect(response.body.error).toContain("Validation error");
     });
 });
