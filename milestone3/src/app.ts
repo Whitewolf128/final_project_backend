@@ -3,6 +3,8 @@ import express, { Express } from "express";
 import morgan from "morgan";
 import setupSwagger from "../config/swagger";
 import router from "./api/v1/routes/characterRoutes";
+import userRoutes from "./api/v1/routes/userRoutes";
+import adminRoutes from "./api/v1/routes/adminRoutes";
 import uploadRouter from "./api/v1/routes/uploadRouter";
 
 // initialize the express application
@@ -48,6 +50,11 @@ app.get("/api/v1/health", (req, res) => {
 // "/api/v1/items" will prefix all item routes
 app.use("/api/v1/characters", router);
 app.use("/api/v1/characters", uploadRouter);
+// Mount the user routes
+app.use("/api/v1/users", userRoutes);
+
+// Mount the admin routes
+app.use("/api/v1/admin", adminRoutes);
 
 // Route Imports END
 // Setup Swagger

@@ -2,7 +2,8 @@ import express, { Router } from "express";
 import * as characterController from "../controllers/characterController";
 import { validateRequest } from "../middleware/validate";
 import { characterSchemas } from "../validations/characterValidation";
-
+import authenticate from "../middleware/authenticate";
+import isAuthorized from "../middleware/authorize";
 const router: Router = express.Router();
 
 // "/api/v1/characters" prefixes all below routes
@@ -44,7 +45,8 @@ const router: Router = express.Router();
  *       '400':
  *         description: Invalid character data
  */
-router.get("/", characterController.getAllCharactersController);
+router.get("/", authenticate,
+    isAuthorized({ hasRole: ["admin", "manager"] }),characterController.getAllCharactersController);
 router.post("/", validateRequest(characterSchemas.create), characterController.createCharacterController);
 
 /**
@@ -82,6 +84,8 @@ router.post("/", validateRequest(characterSchemas.create), characterController.c
  */
 router.patch(
     "/:id/rating",
+    authenticate,
+    isAuthorized({ hasRole: ["admin", "manager"] }),
     validateRequest(characterSchemas.rate),
     characterController.rateCharacterController
 );
@@ -170,8 +174,11 @@ router.patch(
  *       '200':
  *         description: Character deleted successfully
  */
-router.put("/:id", validateRequest(characterSchemas.update), characterController.updateCharacterController);
-router.delete("/:id", characterController.deleteCharacterController);
-router.get("/:id", characterController.getCharacterByIdController);
+router.put("/:id", authenticate,
+    isAuthorized({ hasRole: ["admin", "manager"], allowSameUser: true }),validateRequest(characterSchemas.update), characterController.updateCharacterController);
+router.delete("/:id",authenticate,
+    isAuthorized({ hasRole: ["admin", "manager"] }), characterController.deleteCharacterController);
+router.get("/:id",authenticate,
+    isAuthorized({ hasRole: ["admin", "manager"] }), characterController.getCharacterByIdController);
 
 export default router;

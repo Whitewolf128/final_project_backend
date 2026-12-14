@@ -1,0 +1,402 @@
+[debug] [2026-12-14T17:58:33.639Z] ----------------------------------------------------------------------
+[debug] [2026-12-14T17:58:33.641Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Zachary\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-12-14T17:58:33.641Z] CLI Version:   15.39.0
+[debug] [2026-12-14T17:58:33.641Z] Platform:      win32
+[debug] [2026-12-14T17:58:33.641Z] Node Version:  v24.20.0
+[debug] [2026-12-14T17:58:33.641Z] Detected Agent: unknown
+[debug] [2026-12-14T17:58:33.641Z] Time:          Mon Dec 14 2026 11:58:33 GMT-0600 (GMT-06:00)
+[debug] [2026-12-14T17:58:33.641Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\final_Backend_project\final_project_code\milestone3
+
+Before we get started, keep in mind:
+
+  * You are currently outside your home directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-12-14T17:59:46.287Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-14T17:59:46.288Z] > authorizing via signed-in user (zeross5@outlook.com)
+[debug] [2026-12-14T17:59:46.305Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:46.305Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:46.307Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=100
+[debug] [2026-12-14T17:59:46.913Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2026-12-14T17:59:46.913Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] 
+=== Dataconnect Setup
+[info] i  dataconnect: ensuring required API firebasedataconnect.googleapis.com is enabled... 
+[debug] [2026-12-14T17:59:56.810Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:56.811Z] Checked if tokens are valid: true, expires at: 1797274706158
+[info] i  dataconnect: ensuring required API sqladmin.googleapis.com is enabled... 
+[debug] [2026-12-14T17:59:56.812Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:56.812Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:56.814Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firebasedataconnect.googleapis.com [none]
+[debug] [2026-12-14T17:59:56.814Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firebasedataconnect.googleapis.com  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T17:59:56.816Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/sqladmin.googleapis.com [none]
+[debug] [2026-12-14T17:59:56.816Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/sqladmin.googleapis.com  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T17:59:57.137Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/sqladmin.googleapis.com 200
+[debug] [2026-12-14T17:59:57.137Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/sqladmin.googleapis.com [omitted]
+[warn] !  dataconnect: missing required API sqladmin.googleapis.com. Enabling now... 
+[debug] [2026-12-14T17:59:57.138Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:57.138Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:57.139Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/sqladmin.googleapis.com:enable [none]
+[debug] [2026-12-14T17:59:57.139Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/sqladmin.googleapis.com:enable  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T17:59:57.158Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firebasedataconnect.googleapis.com 200
+[debug] [2026-12-14T17:59:57.158Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firebasedataconnect.googleapis.com [omitted]
+[warn] !  dataconnect: missing required API firebasedataconnect.googleapis.com. Enabling now... 
+[debug] [2026-12-14T17:59:57.159Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:57.159Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T17:59:57.159Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firebasedataconnect.googleapis.com:enable [none]
+[debug] [2026-12-14T17:59:57.159Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firebasedataconnect.googleapis.com:enable  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T17:59:57.464Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/sqladmin.googleapis.com:enable 200
+[debug] [2026-12-14T17:59:57.464Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/sqladmin.googleapis.com:enable [omitted]
+[debug] [2026-12-14T17:59:57.723Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firebasedataconnect.googleapis.com:enable 200
+[debug] [2026-12-14T17:59:57.724Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firebasedataconnect.googleapis.com:enable [omitted]
+[debug] [2026-12-14T18:00:07.751Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:07.751Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:07.751Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/-/services [none]
+[debug] [2026-12-14T18:00:08.373Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/-/services 200
+[debug] [2026-12-14T18:00:08.373Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/-/services {}
+[debug] [2026-12-14T18:00:39.553Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:39.553Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:39.553Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudbilling.googleapis.com [none]
+[debug] [2026-12-14T18:00:39.553Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudbilling.googleapis.com  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:00:39.964Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudbilling.googleapis.com 200
+[debug] [2026-12-14T18:00:39.964Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudbilling.googleapis.com [omitted]
+[debug] [2026-12-14T18:00:39.965Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:39.965Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:39.965Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudbilling.googleapis.com:enable [none]
+[debug] [2026-12-14T18:00:39.965Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudbilling.googleapis.com:enable  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:00:40.238Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudbilling.googleapis.com:enable 200
+[debug] [2026-12-14T18:00:40.239Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudbilling.googleapis.com:enable [omitted]
+[debug] [2026-12-14T18:00:50.265Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:50.265Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:50.265Z] >>> [apiv2][query] GET https://cloudbilling.googleapis.com/v1/projects/final-project-5de1f/billingInfo [none]
+[debug] [2026-12-14T18:00:50.265Z] >>> [apiv2][(partial)header] GET https://cloudbilling.googleapis.com/v1/projects/final-project-5de1f/billingInfo  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:00:50.514Z] <<< [apiv2][status] GET https://cloudbilling.googleapis.com/v1/projects/final-project-5de1f/billingInfo 200
+[debug] [2026-12-14T18:00:50.515Z] <<< [apiv2][body] GET https://cloudbilling.googleapis.com/v1/projects/final-project-5de1f/billingInfo {"name":"projects/final-project-5de1f/billingInfo","projectId":"final-project-5de1f","billingAccountName":"","billingEnabled":false}
+[debug] [2026-12-14T18:00:50.516Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:50.516Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:50.516Z] >>> [apiv2][query] GET https://monitoring.googleapis.com/v3/projects/final-project-5de1f/timeSeries/ filter=metric.type%3D%22serviceruntime.googleapis.com%2Fquota%2Fallocation%2Fusage%22+AND+metric.label.quota_metric+%3D+%22sqladmin.googleapis.com%2Ffdc_lifetime_free_trial_per_project%22&interval.endTime=2026-12-14T18%3A00%3A50.515Z&interval.startTime=2026-12-07T18%3A00%3A50.515Z
+[debug] [2026-12-14T18:00:51.376Z] <<< [apiv2][status] GET https://monitoring.googleapis.com/v3/projects/final-project-5de1f/timeSeries/ 200
+[debug] [2026-12-14T18:00:51.376Z] <<< [apiv2][body] GET https://monitoring.googleapis.com/v3/projects/final-project-5de1f/timeSeries/ {"unit":"1"}
+[info] +  dataconnect: CloudSQL no cost trial available! 
+[debug] [2026-12-14T18:00:51.377Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:51.377Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:51.378Z] >>> [apiv2][query] GET https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances [none]
+[debug] [2026-12-14T18:00:51.682Z] <<< [apiv2][status] GET https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances 200
+[debug] [2026-12-14T18:00:51.682Z] <<< [apiv2][body] GET https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances {}
+[debug] [2026-12-14T18:00:51.683Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:51.683Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:00:51.683Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations [none]
+[debug] [2026-12-14T18:00:52.032Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations 200
+[debug] [2026-12-14T18:00:52.033Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations {"locations":[{"name":"projects/final-project-5de1f/locations/asia-east1","locationId":"asia-east1","displayName":"Taiwan"},{"name":"projects/final-project-5de1f/locations/asia-east2","locationId":"asia-east2","displayName":"Hong Kong"},{"name":"projects/final-project-5de1f/locations/asia-northeast1","locationId":"asia-northeast1","displayName":"Tokyo"},{"name":"projects/final-project-5de1f/locations/asia-northeast2","locationId":"asia-northeast2","displayName":"Osaka"},{"name":"projects/final-project-5de1f/locations/asia-northeast3","locationId":"asia-northeast3","displayName":"Seoul"},{"name":"projects/final-project-5de1f/locations/asia-south1","locationId":"asia-south1","displayName":"Mumbai"},{"name":"projects/final-project-5de1f/locations/asia-southeast1","locationId":"asia-southeast1","displayName":"Singapore"},{"name":"projects/final-project-5de1f/locations/asia-southeast2","locationId":"asia-southeast2","displayName":"Jakarta"},{"name":"projects/final-project-5de1f/locations/australia-southeast1","locationId":"australia-southeast1","displayName":"Sydney"},{"name":"projects/final-project-5de1f/locations/australia-southeast2","locationId":"australia-southeast2","displayName":"Melbourne"},{"name":"projects/final-project-5de1f/locations/europe-central2","locationId":"europe-central2","displayName":"Warsaw"},{"name":"projects/final-project-5de1f/locations/europe-north1","locationId":"europe-north1","displayName":"Finland"},{"name":"projects/final-project-5de1f/locations/europe-southwest1","locationId":"europe-southwest1","displayName":"Madrid"},{"name":"projects/final-project-5de1f/locations/europe-west1","locationId":"europe-west1","displayName":"Belgium"},{"name":"projects/final-project-5de1f/locations/europe-west2","locationId":"europe-west2","displayName":"London"},{"name":"projects/final-project-5de1f/locations/europe-west3","locationId":"europe-west3","displayName":"Frankfurt"},{"name":"projects/final-project-5de1f/locations/europe-west4","locationId":"europe-west4","displayName":"Netherlands"},{"name":"projects/final-project-5de1f/locations/europe-west6","locationId":"europe-west6","displayName":"Zurich"},{"name":"projects/final-project-5de1f/locations/europe-west8","locationId":"europe-west8","displayName":"Milan"},{"name":"projects/final-project-5de1f/locations/europe-west9","locationId":"europe-west9","displayName":"Paris"},{"name":"projects/final-project-5de1f/locations/me-west1","locationId":"me-west1","displayName":"Tel Aviv"},{"name":"projects/final-project-5de1f/locations/northamerica-northeast1","locationId":"northamerica-northeast1","displayName":"Montréal"},{"name":"projects/final-project-5de1f/locations/northamerica-northeast2","locationId":"northamerica-northeast2","displayName":"Toronto"},{"name":"projects/final-project-5de1f/locations/southamerica-east1","locationId":"southamerica-east1","displayName":"São Paulo"},{"name":"projects/final-project-5de1f/locations/southamerica-west1","locationId":"southamerica-west1","displayName":"Santiago"},{"name":"projects/final-project-5de1f/locations/us-central1","locationId":"us-central1","displayName":"Iowa"},{"name":"projects/final-project-5de1f/locations/us-east1","locationId":"us-east1","displayName":"South Carolina"},{"name":"projects/final-project-5de1f/locations/us-east4","locationId":"us-east4","displayName":"Northern Virginia"},{"name":"projects/final-project-5de1f/locations/us-south1","locationId":"us-south1","displayName":"Dallas"},{"name":"projects/final-project-5de1f/locations/us-west1","locationId":"us-west1","displayName":"Oregon"},{"name":"projects/final-project-5de1f/locations/us-west2","locationId":"us-west2","displayName":"Los Angeles"},{"name":"projects/final-project-5de1f/locations/us-west3","locationId":"us-west3","displayName":"Salt Lake City"},{"name":"projects/final-project-5de1f/locations/us-west4","locationId":"us-west4","displayName":"Las Vegas"}]}
+[info] +  dataconnect: Detected existing apps . (admin_node), frontend (web) 
+[debug] [2026-12-14T18:01:19.711Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:19.712Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:19.712Z] >>> [apiv2][query] GET https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances/milestone3-fdc [none]
+[debug] [2026-12-14T18:01:19.963Z] <<< [apiv2][status] GET https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances/milestone3-fdc 404
+[debug] [2026-12-14T18:01:19.963Z] <<< [apiv2][body] GET https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances/milestone3-fdc {"error":{"code":404,"message":"The Cloud SQL instance does not exist.","errors":[{"message":"The Cloud SQL instance does not exist.","domain":"global","reason":"instanceDoesNotExist"}]}}
+[debug] [2026-12-14T18:01:19.964Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:19.964Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:19.964Z] >>> [apiv2][query] GET https://monitoring.googleapis.com/v3/projects/final-project-5de1f/timeSeries/ filter=metric.type%3D%22serviceruntime.googleapis.com%2Fquota%2Fallocation%2Fusage%22+AND+metric.label.quota_metric+%3D+%22sqladmin.googleapis.com%2Ffdc_lifetime_free_trial_per_project%22&interval.endTime=2026-12-14T18%3A01%3A19.964Z&interval.startTime=2026-12-07T18%3A01%3A19.964Z
+[debug] [2026-12-14T18:01:20.659Z] <<< [apiv2][status] GET https://monitoring.googleapis.com/v3/projects/final-project-5de1f/timeSeries/ 200
+[debug] [2026-12-14T18:01:20.659Z] <<< [apiv2][body] GET https://monitoring.googleapis.com/v3/projects/final-project-5de1f/timeSeries/ {"unit":"1"}
+[debug] [2026-12-14T18:01:20.660Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:20.660Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:20.660Z] >>> [apiv2][query] POST https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances [none]
+[debug] [2026-12-14T18:01:20.660Z] >>> [apiv2][body] POST https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances {"name":"milestone3-fdc","region":"us-east4","databaseVersion":"POSTGRES_18","settings":{"tier":"db-f1-micro","edition":"ENTERPRISE","ipConfiguration":{"authorizedNetworks":[]},"enableGoogleMlIntegration":false,"databaseFlags":[{"name":"cloudsql.iam_authentication","value":"on"}],"storageAutoResize":false,"userLabels":{"firebase-data-connect":"ft"},"insightsConfig":{"queryInsightsEnabled":true,"queryPlansPerMinute":5,"queryStringLength":1024}}}
+[debug] [2026-12-14T18:01:22.231Z] <<< [apiv2][status] POST https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances 200
+[debug] [2026-12-14T18:01:22.231Z] <<< [apiv2][body] POST https://sqladmin.googleapis.com/v1/projects/final-project-5de1f/instances {"kind":"sql#operation","targetLink":"https://www.googleapis.com/v1/projects/final-project-5de1f/instances/milestone3-fdc","status":"PENDING","user":"zeross5@outlook.com","insertTime":"2026-12-14T18:01:12.930Z","operationType":"CREATE","name":"ef6955b8-e202-4cc5-8752-b6c70000002c","targetId":"milestone3-fdc","selfLink":"https://www.googleapis.com/v1/projects/final-project-5de1f/operations/ef6955b8-e202-4cc5-8752-b6c70000002c","targetProject":"final-project-5de1f"}
+[info] i  dataconnect: Cloud SQL Instance milestone3-fdc is being created.
+This instance is provided under the terms of the SQL Connect no-cost trial https://firebase.google.com/pricing
+
+   Meanwhile, your data are saved in a temporary database and will be migrated once complete. 
+   Your free trial instance won't show in google cloud console until a billing account is added.
+   However, you can still use the gcloud cli to monitor your database instance:
+
+	e.g. gcloud sql instances list --project final-project-5de1f
+ 
+[debug] [2026-12-14T18:01:22.237Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:22.237Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:22.237Z] >>> [apiv2][query] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services service_id=milestone3
+[debug] [2026-12-14T18:01:22.237Z] >>> [apiv2][body] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services {"name":"projects/final-project-5de1f/locations/us-east4/services/milestone3"}
+[debug] [2026-12-14T18:01:24.438Z] <<< [apiv2][status] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services 200
+[debug] [2026-12-14T18:01:24.438Z] <<< [apiv2][body] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:15.161363683Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3","verb":"create","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:24.439Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:24.439Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:24.440Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23 [none]
+[debug] [2026-12-14T18:01:24.558Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23 200
+[debug] [2026-12-14T18:01:24.558Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:15.161363683Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3","verb":"create","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:25.072Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:01:25.073Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:25.073Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:25.074Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23 [none]
+[debug] [2026-12-14T18:01:25.172Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23 200
+[debug] [2026-12-14T18:01:25.172Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271273256-6629bd3ceb51a-895dc412-3a3a8c23","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:15.161363683Z","endTime":"2026-12-14T18:01:15.347231414Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3","verb":"create","requestedCancellation":false,"apiVersion":"v1"},"done":true,"response":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.Service","name":"projects/final-project-5de1f/locations/us-east4/services/milestone3","createTime":"2026-12-14T18:01:15.153921271Z","updateTime":"2026-12-14T18:01:15.153921271Z","uid":"7b8b3bc4-39b0-4f9a-b2ff-e1c4b2ab2170","reconciling":false,"etag":"zkYRbcDZ85kOgYOv5i2IGTNthWc_KM2uuVO6M87AOuw"}}
+[debug] [2026-12-14T18:01:25.177Z] [Agent Service] Reusable cURL command:\ncurl -X POST "https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateSchema" -H "Content-Type: application/json" -H "Authorization: Bearer $(gcloud auth print-access-token)" -d '{"name":"projects/final-project-5de1f/locations/us-east4/services/-","prompt":"To display my data in a fun way"}'
+[debug] [2026-12-14T18:01:25.177Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:25.177Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:25.177Z] >>> [apiv2][query] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateSchema [none]
+[debug] [2026-12-14T18:01:25.177Z] >>> [apiv2][body] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateSchema {"name":"projects/final-project-5de1f/locations/us-east4/services/-","prompt":"To display my data in a fun way"}
+[debug] [2026-12-14T18:01:25.436Z] <<< [apiv2][status] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateSchema 200
+[debug] [2026-12-14T18:01:25.436Z] <<< [apiv2][body] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateSchema [stream]
+[debug] [2026-12-14T18:01:29.204Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:29.205Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:29.205Z] [Agent Service] Reusable cURL command:\ncurl -X POST "https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery" -H "Content-Type: application/json" -H "Authorization: Bearer $(gcloud auth print-access-token)" -d '{"name":"projects/final-project-5de1f/locations/us-east4/services/-","prompt":"Generate at least one create (insert/upsert), delete, update, get (read by key), and list operation for each table defined in the schema. For user-specific data, use the 'auth.uid' server value (e.g., id_expr: \"auth.uid\") or correct filters to secure user-owned data and require authentication using @auth(level: USER). For publicly accessible data, use @auth(level: PUBLIC, insecureReason: \"why is it OK to be public?\")","schemas":[{"name":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","datasources":[],"source":{"files":[{"path":"schema.gql","content":"type User @table {\n  displayName: String!\n  email: String!\n  avatarUrl: String\n  themePreference: String\n}\n\ntype ThemeConfig @table {\n  primaryColor: String!\n  accentColor: String!\n  animationStyle: String\n  user: User!\n}\n\ntype VibeCategory @table {\n  name: String!\n  iconKey: String!\n  user: User!\n}\n\ntype Tracker @table {\n  title: String!\n  currentValue: Int!\n  targetValue: Int!\n  unit: String!\n  streakCount: Int\n  lastUpdated: Timestamp\n  vibeCategory: VibeCategory!\n}\n\ntype Entry @table {\n  value: Int!\n  createdAt: Timestamp!\n  tracker: Tracker!\n}\n\ntype Achievement @table {\n  title: String!\n  badgeImageUrl: String!\n  description: String\n  earnedAt: Timestamp\n  user: User!\n}"}]}}]}'
+[debug] [2026-12-14T18:01:29.205Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:29.205Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:29.205Z] [Agent Service] Reusable cURL command:\ncurl -X POST "https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery" -H "Content-Type: application/json" -H "Authorization: Bearer $(gcloud auth print-access-token)" -d '{"name":"projects/final-project-5de1f/locations/us-east4/services/-","prompt":"Create a single mutation wrapped in a @transaction to populate the database with seed data. The mutation should call the insertMany action (e.g., table_insertMany) for all tables/entities defined in the schema, using fake data. Generate appropriate fake records (3 to 5 per table) conforming to the schema and including proper relationships/foreign keys.","schemas":[{"name":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","datasources":[],"source":{"files":[{"path":"schema.gql","content":"type User @table {\n  displayName: String!\n  email: String!\n  avatarUrl: String\n  themePreference: String\n}\n\ntype ThemeConfig @table {\n  primaryColor: String!\n  accentColor: String!\n  animationStyle: String\n  user: User!\n}\n\ntype VibeCategory @table {\n  name: String!\n  iconKey: String!\n  user: User!\n}\n\ntype Tracker @table {\n  title: String!\n  currentValue: Int!\n  targetValue: Int!\n  unit: String!\n  streakCount: Int\n  lastUpdated: Timestamp\n  vibeCategory: VibeCategory!\n}\n\ntype Entry @table {\n  value: Int!\n  createdAt: Timestamp!\n  tracker: Tracker!\n}\n\ntype Achievement @table {\n  title: String!\n  badgeImageUrl: String!\n  description: String\n  earnedAt: Timestamp\n  user: User!\n}"}]}}]}'
+[debug] [2026-12-14T18:01:29.205Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:29.205Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:29.205Z] >>> [apiv2][query] PATCH https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main allowMissing=true&validateOnly=false
+[debug] [2026-12-14T18:01:29.205Z] >>> [apiv2][body] PATCH https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main {"name":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","datasources":[{"postgresql":{"database":"fdcdb","cloudSql":{"instance":"projects/final-project-5de1f/locations/us-east4/instances/milestone3-fdc"},"schemaValidation":"NONE"}}],"source":{"files":[{"path":"schema.gql","content":"type User @table {\n  displayName: String!\n  email: String!\n  avatarUrl: String\n  themePreference: String\n}\n\ntype ThemeConfig @table {\n  primaryColor: String!\n  accentColor: String!\n  animationStyle: String\n  user: User!\n}\n\ntype VibeCategory @table {\n  name: String!\n  iconKey: String!\n  user: User!\n}\n\ntype Tracker @table {\n  title: String!\n  currentValue: Int!\n  targetValue: Int!\n  unit: String!\n  streakCount: Int\n  lastUpdated: Timestamp\n  vibeCategory: VibeCategory!\n}\n\ntype Entry @table {\n  value: Int!\n  createdAt: Timestamp!\n  tracker: Tracker!\n}\n\ntype Achievement @table {\n  title: String!\n  badgeImageUrl: String!\n  description: String\n  earnedAt: Timestamp\n  user: User!\n}"}]}}
+[debug] [2026-12-14T18:01:29.206Z] >>> [apiv2][query] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery [none]
+[debug] [2026-12-14T18:01:29.206Z] >>> [apiv2][body] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery {"name":"projects/final-project-5de1f/locations/us-east4/services/-","prompt":"Generate at least one create (insert/upsert), delete, update, get (read by key), and list operation for each table defined in the schema. For user-specific data, use the 'auth.uid' server value (e.g., id_expr: \"auth.uid\") or correct filters to secure user-owned data and require authentication using @auth(level: USER). For publicly accessible data, use @auth(level: PUBLIC, insecureReason: \"why is it OK to be public?\")","schemas":[{"name":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","datasources":[],"source":{"files":[{"path":"schema.gql","content":"type User @table {\n  displayName: String!\n  email: String!\n  avatarUrl: String\n  themePreference: String\n}\n\ntype ThemeConfig @table {\n  primaryColor: String!\n  accentColor: String!\n  animationStyle: String\n  user: User!\n}\n\ntype VibeCategory @table {\n  name: String!\n  iconKey: String!\n  user: User!\n}\n\ntype Tracker @table {\n  title: String!\n  currentValue: Int!\n  targetValue: Int!\n  unit: String!\n  streakCount: Int\n  lastUpdated: Timestamp\n  vibeCategory: VibeCategory!\n}\n\ntype Entry @table {\n  value: Int!\n  createdAt: Timestamp!\n  tracker: Tracker!\n}\n\ntype Achievement @table {\n  title: String!\n  badgeImageUrl: String!\n  description: String\n  earnedAt: Timestamp\n  user: User!\n}"}]}}]}
+[debug] [2026-12-14T18:01:29.206Z] >>> [apiv2][query] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery [none]
+[debug] [2026-12-14T18:01:29.207Z] >>> [apiv2][body] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery {"name":"projects/final-project-5de1f/locations/us-east4/services/-","prompt":"Create a single mutation wrapped in a @transaction to populate the database with seed data. The mutation should call the insertMany action (e.g., table_insertMany) for all tables/entities defined in the schema, using fake data. Generate appropriate fake records (3 to 5 per table) conforming to the schema and including proper relationships/foreign keys.","schemas":[{"name":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","datasources":[],"source":{"files":[{"path":"schema.gql","content":"type User @table {\n  displayName: String!\n  email: String!\n  avatarUrl: String\n  themePreference: String\n}\n\ntype ThemeConfig @table {\n  primaryColor: String!\n  accentColor: String!\n  animationStyle: String\n  user: User!\n}\n\ntype VibeCategory @table {\n  name: String!\n  iconKey: String!\n  user: User!\n}\n\ntype Tracker @table {\n  title: String!\n  currentValue: Int!\n  targetValue: Int!\n  unit: String!\n  streakCount: Int\n  lastUpdated: Timestamp\n  vibeCategory: VibeCategory!\n}\n\ntype Entry @table {\n  value: Int!\n  createdAt: Timestamp!\n  tracker: Tracker!\n}\n\ntype Achievement @table {\n  title: String!\n  badgeImageUrl: String!\n  description: String\n  earnedAt: Timestamp\n  user: User!\n}"}]}}]}
+[debug] [2026-12-14T18:01:29.494Z] <<< [apiv2][status] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery 200
+[debug] [2026-12-14T18:01:29.495Z] <<< [apiv2][body] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery [stream]
+[debug] [2026-12-14T18:01:29.526Z] <<< [apiv2][status] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery 200
+[debug] [2026-12-14T18:01:29.526Z] <<< [apiv2][body] POST https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/-:generateQuery [stream]
+[debug] [2026-12-14T18:01:29.744Z] <<< [apiv2][status] PATCH https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main 200
+[debug] [2026-12-14T18:01:29.744Z] <<< [apiv2][body] PATCH https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:20.476225533Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:29.744Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:29.744Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:29.744Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f [none]
+[debug] [2026-12-14T18:01:29.828Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f 200
+[debug] [2026-12-14T18:01:29.828Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:20.476225533Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:30.330Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:01:30.331Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:30.331Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:30.331Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f [none]
+[debug] [2026-12-14T18:01:30.403Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f 200
+[debug] [2026-12-14T18:01:30.403Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271280060-6629bd43687a7-aeed2e3c-126b3b9f","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:20.476225533Z","endTime":"2026-12-14T18:01:20.697979613Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":true,"response":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.Schema","name":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","createTime":"2026-12-14T18:01:20.469839007Z","updateTime":"2026-12-14T18:01:20.469839007Z","source":{"files":[{"path":"schema.gql","content":"type User @table {\n  displayName: String!\n  email: String!\n  avatarUrl: String\n  themePreference: String\n}\n\ntype ThemeConfig @table {\n  primaryColor: String!\n  accentColor: String!\n  animationStyle: String\n  user: User!\n}\n\ntype VibeCategory @table {\n  name: String!\n  iconKey: String!\n  user: User!\n}\n\ntype Tracker @table {\n  title: String!\n  currentValue: Int!\n  targetValue: Int!\n  unit: String!\n  streakCount: Int\n  lastUpdated: Timestamp\n  vibeCategory: VibeCategory!\n}\n\ntype Entry @table {\n  value: Int!\n  createdAt: Timestamp!\n  tracker: Tracker!\n}\n\ntype Achievement @table {\n  title: String!\n  badgeImageUrl: String!\n  description: String\n  earnedAt: Timestamp\n  user: User!\n}"}]},"uid":"176b259e-a79c-4be2-b661-e0917e998a27","reconciling":false,"datasources":[{"postgresql":{"database":"fdcdb","cloudSql":{"instance":"projects/final-project-5de1f/locations/us-east4/instances/milestone3-fdc","edition":"EDITION_ENTERPRISE"},"schemaValidation":"NONE","ephemeral":true}}],"etag":"MHvp01EWI1cssRuRVel6dh3cWHxuq97rCWReR1y-6iQ"}}
+[debug] [2026-12-14T18:01:30.404Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:30.404Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:30.404Z] >>> [apiv2][query] PATCH https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main allowMissing=true&validateOnly=false
+[debug] [2026-12-14T18:01:30.404Z] >>> [apiv2][body] PATCH https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main {"name":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","datasources":[{"postgresql":{"database":"fdcdb","cloudSql":{"instance":"projects/final-project-5de1f/locations/us-east4/instances/milestone3-fdc"},"schemaMigration":"MIGRATE_COMPATIBLE"}}],"source":{"files":[{"path":"schema.gql","content":"type User @table {\n  displayName: String!\n  email: String!\n  avatarUrl: String\n  themePreference: String\n}\n\ntype ThemeConfig @table {\n  primaryColor: String!\n  accentColor: String!\n  animationStyle: String\n  user: User!\n}\n\ntype VibeCategory @table {\n  name: String!\n  iconKey: String!\n  user: User!\n}\n\ntype Tracker @table {\n  title: String!\n  currentValue: Int!\n  targetValue: Int!\n  unit: String!\n  streakCount: Int\n  lastUpdated: Timestamp\n  vibeCategory: VibeCategory!\n}\n\ntype Entry @table {\n  value: Int!\n  createdAt: Timestamp!\n  tracker: Tracker!\n}\n\ntype Achievement @table {\n  title: String!\n  badgeImageUrl: String!\n  description: String\n  earnedAt: Timestamp\n  user: User!\n}"}]}}
+[debug] [2026-12-14T18:01:30.925Z] <<< [apiv2][status] PATCH https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main 200
+[debug] [2026-12-14T18:01:30.925Z] <<< [apiv2][body] PATCH https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:30.925Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:30.925Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:30.925Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:01:31.000Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:01:31.001Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:31.506Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:01:31.506Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:31.506Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:31.506Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:01:31.574Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:01:31.574Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:32.582Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:01:32.582Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:32.582Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:32.583Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:01:32.666Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:01:32.666Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:34.679Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:01:34.681Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:34.681Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:34.681Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:01:34.747Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:01:34.747Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[info] +  Wrote dataconnect\dataconnect.yaml 
+[info] +  Wrote dataconnect\seed_data.gql 
+[info] +  Wrote dataconnect\schema\schema.gql 
+[info] +  Wrote dataconnect\example\connector.yaml 
+[info] +  Wrote dataconnect\example\queries.gql 
+[info] +  Wrote dataconnect\example\connector.yaml 
+[info] i  dataconnect: Installing the generated SDKs ... 
+[info] i  dataconnect: downloading dataconnect-emulator-3.4.30.exe... {"metadata":{"emulator":{"name":"dataconnect"},"message":"downloading dataconnect-emulator-3.4.30.exe..."}}
+[debug] [2026-12-14T18:01:37.325Z] >>> [apiv2][query] GET https://storage.googleapis.com/firemat-preview-drop/emulator/dataconnect-emulator-windows-amd64-v3.4.30 
+[debug] [2026-12-14T18:01:37.600Z] <<< [apiv2][status] GET https://storage.googleapis.com/firemat-preview-drop/emulator/dataconnect-emulator-windows-amd64-v3.4.30 200
+[debug] [2026-12-14T18:01:37.600Z] <<< [apiv2][body] GET https://storage.googleapis.com/firemat-preview-drop/emulator/dataconnect-emulator-windows-amd64-v3.4.30 [stream]
+[debug] [2026-12-14T18:01:38.747Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:01:38.748Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:38.748Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:38.748Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:01:39.095Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:01:39.095Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:01:39.736Z] defaultcredentials: writing to file C:\Users\Zachary\AppData\Roaming\firebase\zeross5_outlook_com_application_default_credentials.json
+[debug] [2026-12-14T18:01:47.100Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:01:47.101Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:47.101Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:01:47.101Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:01:47.332Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:01:47.332Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:02:03.344Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:02:03.344Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:02:03.344Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:02:03.344Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:02:03.632Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:02:03.632Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[info] +  dataconnect: Installed generated SDKs for . (admin_node), frontend (web) 
+[info] i  Visit https://firebase.google.com/docs/data-connect/web-sdk#react for more information on how to set up React Generated SDKs for Firebase SQL Connect 
+[info] 
+=== Firestore Setup
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-14T18:02:21.349Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:02:21.349Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:02:21.350Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firestore.googleapis.com [none]
+[debug] [2026-12-14T18:02:21.350Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firestore.googleapis.com  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:02:21.667Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firestore.googleapis.com 200
+[debug] [2026-12-14T18:02:21.667Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/firestore.googleapis.com [omitted]
+[info] +  firestore: required API firestore.googleapis.com is enabled 
+[debug] [2026-12-14T18:02:21.679Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:02:21.679Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:02:21.679Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases [none]
+[debug] [2026-12-14T18:02:22.247Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases 200
+[debug] [2026-12-14T18:02:22.247Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases {"databases":[{"name":"projects/final-project-5de1f/databases/(default)","uid":"a0475a77-29a1-41d4-8275-892a1f5bdc99","createTime":"2026-12-01T16:26:36.356305Z","updateTime":"2026-12-01T16:26:36.356305Z","locationId":"nam5","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-12-14T17:02:12.984844Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"s","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"ILas6Lq905gDMMTguvvJwZgD"}]}
+[info] 
+[info] Firestore Security Rules allow you to define how and when to allow
+[info] requests. You can keep these rules in your project directory
+[info] and publish them with firebase deploy.
+[info] 
+[debug] [2026-12-14T18:02:35.643Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:02:35.644Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:02:35.644Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:02:35.644Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:02:35.879Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:02:35.879Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[debug] [2026-12-14T18:03:03.278Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:03.278Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:03.279Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/final-project-5de1f/releases pageSize=10&pageToken=
+[debug] [2026-12-14T18:03:03.522Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/final-project-5de1f/releases 200
+[debug] [2026-12-14T18:03:03.522Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/final-project-5de1f/releases {"releases":[{"name":"projects/final-project-5de1f/releases/cloud.firestore","rulesetName":"projects/final-project-5de1f/rulesets/58893e85-d693-4b9c-839c-5d31f91a1b17","createTime":"2026-12-01T16:26:37.539939Z","updateTime":"2026-12-01T16:26:37.539939Z"}]}
+[debug] [2026-12-14T18:03:03.522Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:03.522Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:03.522Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/final-project-5de1f/rulesets/58893e85-d693-4b9c-839c-5d31f91a1b17 [none]
+[debug] [2026-12-14T18:03:03.610Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/final-project-5de1f/rulesets/58893e85-d693-4b9c-839c-5d31f91a1b17 200
+[debug] [2026-12-14T18:03:03.610Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/final-project-5de1f/rulesets/58893e85-d693-4b9c-839c-5d31f91a1b17 [omitted]
+[info] i  Downloaded the existing Firestore Security Rules from the Firebase console 
+[info] 
+[info] Firestore indexes allow you to perform complex queries while
+[info] maintaining performance that scales with the size of the result
+[info] set. You can keep index definitions in your project directory
+[info] and publish them with firebase deploy.
+[info] 
+[debug] [2026-12-14T18:03:07.947Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:07.947Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:07.947Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:07.947Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:07.947Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases/(default)/collectionGroups/-/indexes [none]
+[debug] [2026-12-14T18:03:07.949Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* [none]
+[debug] [2026-12-14T18:03:08.377Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* 200
+[debug] [2026-12-14T18:03:08.377Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* {"fields":[{"name":"projects/final-project-5de1f/databases/(default)/collectionGroups/__default__/fields/*","indexConfig":{"indexes":[{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","order":"ASCENDING"}],"state":"READY"},{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","order":"DESCENDING"}],"state":"READY"},{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","arrayConfig":"CONTAINS"}],"state":"READY"}]}}]}
+[debug] [2026-12-14T18:03:08.421Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases/(default)/collectionGroups/-/indexes 200
+[debug] [2026-12-14T18:03:08.421Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/final-project-5de1f/databases/(default)/collectionGroups/-/indexes {}
+[info] i  Downloaded the existing Firestore indexes from the Firebase console 
+[info] +  Wrote firestore.rules 
+[info] +  Wrote firestore.indexes.json 
+[info] 
+=== Genkit Setup
+[debug] [2026-12-14T18:03:34.775Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-14T18:03:34.775Z] > authorizing via signed-in user (zeross5@outlook.com)
+[debug] [2026-12-14T18:03:34.776Z] [iam] checking project final-project-5de1f for permissions ["firebase.projects.get"]
+[debug] [2026-12-14T18:03:34.776Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:34.776Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:34.776Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions [none]
+[debug] [2026-12-14T18:03:34.776Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:03:34.776Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-12-14T18:03:35.114Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions 200
+[debug] [2026-12-14T18:03:35.114Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-12-14T18:03:35.117Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:35.117Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:35.118Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:35.119Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:35.119Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudfunctions.googleapis.com [none]
+[debug] [2026-12-14T18:03:35.119Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudfunctions.googleapis.com  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:03:35.120Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/runtimeconfig.googleapis.com [none]
+[debug] [2026-12-14T18:03:35.120Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/runtimeconfig.googleapis.com  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:03:35.471Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/runtimeconfig.googleapis.com 200
+[debug] [2026-12-14T18:03:35.471Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/runtimeconfig.googleapis.com [omitted]
+[debug] [2026-12-14T18:03:35.517Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudfunctions.googleapis.com 200
+[debug] [2026-12-14T18:03:35.518Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudfunctions.googleapis.com [omitted]
+[debug] [2026-12-14T18:03:35.518Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:35.518Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:35.518Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudfunctions.googleapis.com:enable [none]
+[debug] [2026-12-14T18:03:35.518Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudfunctions.googleapis.com:enable  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:03:35.884Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:03:35.885Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:35.885Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:03:35.885Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:03:36.009Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudfunctions.googleapis.com:enable 200
+[debug] [2026-12-14T18:03:36.009Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/final-project-5de1f/services/cloudfunctions.googleapis.com:enable [omitted]
+[debug] [2026-12-14T18:03:36.114Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:03:36.114Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[info] Let's create a new codebase for your functions.
+[info] A directory corresponding to the codebase will be created in your project
+[info] with sample code pre-configured.
+
+[info] See https://firebase.google.com/docs/functions/organize-functions for
+[info] more information on organizing your functions using codebases.
+
+[info] Functions can be deployed with firebase deploy.
+
+[info] +  Wrote functions/.eslintrc.js 
+[info] +  Wrote functions/tsconfig.dev.json 
+[info] +  Wrote functions/package.json 
+[info] +  Wrote functions/tsconfig.json 
+[info] +  Wrote functions/src/index.ts 
+[info] +  Wrote functions/.gitignore 
+[info] 
+[debug] [2026-12-14T18:04:36.116Z] [LRO Poller] Retrying task index 0
+[debug] [2026-12-14T18:04:36.117Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:04:36.117Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:04:36.117Z] >>> [apiv2][query] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 [none]
+[debug] [2026-12-14T18:04:36.363Z] <<< [apiv2][status] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 200
+[debug] [2026-12-14T18:04:36.364Z] <<< [apiv2][body] GET https://firebasedataconnect.googleapis.com/v1/projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887 {"name":"projects/final-project-5de1f/locations/us-east4/operations/operation-1797271281203-6629bd447f890-c4115ea5-c0e46887","metadata":{"@type":"type.googleapis.com/google.firebase.dataconnect.v1.OperationMetadata","createTime":"2026-12-14T18:01:21.654012483Z","target":"projects/final-project-5de1f/locations/us-east4/services/milestone3/schemas/main","verb":"update","requestedCancellation":false,"apiVersion":"v1"},"done":false}
+[info] i  genkit: Installing Genkit CLI version 1.46.0
+ 
+[error] !!  genkit: Genkit initialization failed: The command and its arguments cannot contain line breaks when executed through cmd.exe 
+[info] 
+=== Functions Setup
+[debug] [2026-12-14T18:04:37.540Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-14T18:04:37.540Z] > authorizing via signed-in user (zeross5@outlook.com)
+[debug] [2026-12-14T18:04:37.541Z] [iam] checking project final-project-5de1f for permissions ["firebase.projects.get"]
+[debug] [2026-12-14T18:04:37.541Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:04:37.541Z] Checked if tokens are valid: true, expires at: 1797274706158
+[debug] [2026-12-14T18:04:37.541Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions [none]
+[debug] [2026-12-14T18:04:37.541Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions  x-goog-user-project=final-project-5de1f
+[debug] [2026-12-14T18:04:37.541Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-12-14T18:04:37.916Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions 200
+[debug] [2026-12-14T18:04:37.916Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/final-project-5de1f:testIamPermissions {"permissions":["firebase.projects.get"]}
+[info] 
+Detected existing codebase(s): default
+
+[info] Let's create a new codebase for your functions.
+[info] A directory corresponding to the codebase will be created in your project
+[info] with sample code pre-configured.
+
+[info] See https://firebase.google.com/docs/functions/organize-functions for
+[info] more information on organizing your functions using codebases.
+
+[info] Functions can be deployed with firebase deploy.
+
+[debug] [2026-12-14T18:04:50.893Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (C:\Users\Zachary\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\@inquirer\core\dist\commonjs\lib\create-prompt.js:101:37)
+    at Interface.emit (node:events:514:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1343:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:289:20)
+    at ReadStream.emit (node:events:526:24)
+    at emitKeys (node:internal/readline/utils:371:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:567:12)
+[error] 
+[error] Error: An unexpected error has occurred.

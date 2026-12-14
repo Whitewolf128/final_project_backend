@@ -26,9 +26,10 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@dataconnect/admin-generated": "file:src/dataconnect-admin-generated",
     "@types/morgan": "^1.9.10",
     "express": "^5.3.0",
-    "firebase-admin": "^14.5.1",
+    "firebase-admin": "^14.6.0",
     "joi": "^18.3.2",
     "morgan": "^1.12.1",
     "multer": "^2.5.0",
