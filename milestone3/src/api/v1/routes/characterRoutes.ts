@@ -46,8 +46,9 @@ const router: Router = express.Router();
  *         description: Invalid character data
  */
 router.get("/", authenticate,
-    isAuthorized({ hasRole: ["admin", "manager"] }),characterController.getAllCharactersController);
-router.post("/", validateRequest(characterSchemas.create), characterController.createCharacterController);
+    isAuthorized({ hasRole: ["admin", "manager", "officer"] }),characterController.getAllCharactersController);
+router.post("/", authenticate,
+    isAuthorized({ hasRole: ["admin", "manager"] }),validateRequest(characterSchemas.create), characterController.createCharacterController);
 
 /**
  * @openapi
@@ -136,7 +137,28 @@ router.patch(
  *         description: Character updated successfully
  *       '400':
  *         description: Invalid character ID or data
- *   get:
+ */
+
+router.put("/:id", authenticate,
+    isAuthorized({ hasRole: ["admin", "manager"], allowSameUser: true }),validateRequest(characterSchemas.update), characterController.updateCharacterController);
+
+/*   delete:
+ *     summary: Delete a character by ID
+ *     tags: [Character]
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *     responses:
+ *       '200':
+ *         description: Character deleted successfully
+ */
+    router.delete("/:id",authenticate,
+    isAuthorized({ hasRole: ["admin", "manager"] }), characterController.deleteCharacterController);
+    /*   get:
  *     summary: Retrieve a character by ID
  *     tags: [Character]
  *     parameters:
@@ -160,25 +182,9 @@ router.patch(
  *                   $ref: '#/components/schemas/Character'
  *       '404':
  *         description: Character not found
- *   delete:
- *     summary: Delete a character by ID
- *     tags: [Character]
- *     parameters:
- *       - name: id
- *         in: path
- *         required: true
- *         schema:
- *           type: integer
- *           minimum: 1
- *     responses:
- *       '200':
- *         description: Character deleted successfully
+ * 
  */
-router.put("/:id", authenticate,
-    isAuthorized({ hasRole: ["admin", "manager"], allowSameUser: true }),validateRequest(characterSchemas.update), characterController.updateCharacterController);
-router.delete("/:id",authenticate,
-    isAuthorized({ hasRole: ["admin", "manager"] }), characterController.deleteCharacterController);
-router.get("/:id",authenticate,
-    isAuthorized({ hasRole: ["admin", "manager"] }), characterController.getCharacterByIdController);
+    router.get("/:id",authenticate,
+    isAuthorized({ hasRole: ["admin", "manager", "officer"] }), characterController.getCharacterByIdController);
 
 export default router;
