@@ -112,4 +112,95 @@ describe('Upload Service - uploadCharacterPhoto', () => {
         );
         expect(mockSave).not.toHaveBeenCalled();
     });
+
+    it('accepts valid JPEG and WebP image signatures', async () => {
+        const jpeg = {
+            buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0]),
+            mimetype: 'image/jpeg',
+        } as Express.Multer.File;
+        const webp = {
+            buffer: Buffer.concat([
+                Buffer.from('RIFF'),
+                Buffer.from([0, 0, 0, 0]),
+                Buffer.from('WEBP'),
+            ]),
+            mimetype: 'image/webp',
+        } as Express.Multer.File;
+
+        await expect(uploadCharacterPhoto(17, jpeg)).resolves.toBeDefined();
+        await expect(uploadCharacterPhoto(17, webp)).resolves.toBeDefined();
+        expect(mockSave).toHaveBeenCalledTimes(2);
+    });
+
+    it('rejects unsupported MIME types before checking storage', async () => {
+        const file = {
+            buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47]),
+            mimetype: 'image/gif',
+        } as Express.Multer.File;
+
+        await expect(uploadCharacterPhoto(17, file)).rejects.toMatchObject({
+            code: 'INVALID_IMAGE',
+            statusCode: 400,
+        });
+        expect(mockSave).not.toHaveBeenCalled();
+    });
+
+    it('rejects an unknown character before uploading', async () => {
+        jest.mocked(characterService.getCharacterById).mockRejectedValue(
+            new Error('Character with ID 17 not found')
+        );
+        const file = {
+            buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+            mimetype: 'image/png',
+        } as Express.Multer.File;
+
+        await expect(uploadCharacterPhoto(17, file)).rejects.toThrow(
+            'Character with ID 17 not found'
+        );
+        expect(mockSave).not.toHaveBeenCalled();
+    });
+
+    it('cleans up the uploaded object when character persistence fails', async () => {
+        jest.mocked(characterService.updateCharacter).mockRejectedValue(
+            new Error('character update failed')
+        );
+        const file = {
+            buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+            mimetype: 'image/png',
+        } as Express.Multer.File;
+
+        await expect(uploadCharacterPhoto(17, file)).rejects.toThrow(
+            'character update failed'
+        );
+        expect(mockSave).toHaveBeenCalled();
+        expect(mockDelete).toHaveBeenCalled();
+    });
+
+    it('preserves the update error if cleanup also fails', async () => {
+        jest.mocked(characterService.updateCharacter).mockRejectedValue(
+            new Error('character update failed')
+        );
+        mockDelete.mockRejectedValue(new Error('cleanup failed'));
+        const file = {
+            buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+            mimetype: 'image/png',
+        } as Express.Multer.File;
+
+        await expect(uploadCharacterPhoto(17, file)).rejects.toThrow(
+            'character update failed'
+        );
+    });
+
+    it('does not persist the character when Firebase Storage.save fails', async () => {
+        mockSave.mockRejectedValue(new Error('Firebase upload failed'));
+        const file = {
+            buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+            mimetype: 'image/png',
+        } as Express.Multer.File;
+
+        await expect(uploadCharacterPhoto(17, file)).rejects.toThrow(
+            'Firebase upload failed'
+        );
+        expect(characterService.updateCharacter).not.toHaveBeenCalled();
+    });
 });

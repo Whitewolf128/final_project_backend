@@ -5,7 +5,7 @@ import { validateRequest } from '../middleware/validate';
 import { characterSchemas } from '../validations/characterValidation';
 
 const router = Router();
-
+// allow users to post photos to a character.
 router.post(
   '/:id/photo',
   validateRequest(characterSchemas.photo),

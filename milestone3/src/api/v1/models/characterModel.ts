@@ -1,5 +1,5 @@
 /**
- * Represents an item in the system
+ * Represents an character in the system
  */
 export interface Character {
     id: number;

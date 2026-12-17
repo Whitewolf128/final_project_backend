@@ -1,3 +1,4 @@
+// import needed libraries.
 import { Character } from "../models/characterModel";
 import {
     QuerySnapshot,
@@ -101,7 +102,12 @@ export const deleteCharacters = async (id: number): Promise<void> => {
     await getCharacterById(id);
     await deleteDocument(COLLECTION, id.toString());
 };
-
+/**
+ * Gets a character from storage using an id
+ * @param id - The ID of the character to get
+ * @returns the wanted character
+ * @throws Error if character with given ID is not found
+ */
 export const getCharacterById = async (id: number): Promise<Character> => {
     const doc: DocumentSnapshot | null = await getDocumentById(COLLECTION, id.toString());
 

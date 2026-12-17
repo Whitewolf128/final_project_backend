@@ -30,4 +30,49 @@ describe("isAuthorized middleware", () => {
         // Assert
         expect(nextFunction).toHaveBeenCalledWith(); // Called without error
     });
+
+    it("allows a user to access the same resource by UID", () => {
+        mockRequest = { params: { id: "user123" } };
+        mockResponse.locals = { uid: "user123", role: "officer" };
+        const middleware = isAuthorized({
+            hasRole: ["admin"],
+            allowSameUser: true,
+        });
+
+        middleware(
+            mockRequest as Request,
+            mockResponse as Response,
+            nextFunction
+        );
+
+        expect(nextFunction).toHaveBeenCalledWith();
+    });
+
+    it("returns a role-not-found error", () => {
+        mockResponse.locals = { uid: "user123" };
+        const middleware = isAuthorized({ hasRole: ["admin"] });
+
+        middleware(
+            mockRequest as Request,
+            mockResponse as Response,
+            nextFunction
+        );
+
+        expect(nextFunction.mock.calls[0][0]).toBeInstanceOf(AuthorizationError);
+        expect(nextFunction.mock.calls[0][0].code).toBe("ROLE_NOT_FOUND");
+    });
+
+    it("returns an insufficient-role error", () => {
+        mockResponse.locals = { uid: "user123", role: "officer" };
+        const middleware = isAuthorized({ hasRole: ["admin", "manager"] });
+
+        middleware(
+            mockRequest as Request,
+            mockResponse as Response,
+            nextFunction
+        );
+
+        expect(nextFunction.mock.calls[0][0]).toBeInstanceOf(AuthorizationError);
+        expect(nextFunction.mock.calls[0][0].code).toBe("INSUFFICIENT_ROLE");
+    });
 });

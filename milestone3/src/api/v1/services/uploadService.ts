@@ -1,3 +1,4 @@
+// import needed libraries.
 import { randomUUID } from 'crypto';
 import { getStorage } from 'firebase-admin/storage';
 import { HTTP_STATUS } from '../../../constants/httpConstants';
@@ -5,6 +6,7 @@ import { AppError } from '../errors/errors';
 import { Character } from '../models/characterModel';
 import * as characterService from './characterService';
 
+//allowed image types
 const imageTypes = {
   'image/jpeg': {
     extension: 'jpg',
@@ -31,6 +33,7 @@ const imageTypes = {
   },
 } as const;
 
+// function that uploads character photo
 export const uploadCharacterPhoto = async (
   id: number,
   file: Express.Multer.File,
@@ -44,6 +47,8 @@ export const uploadCharacterPhoto = async (
     );
   }
 
+  // gets firebase bucket so it could upload to firebase. 
+  // need to pay for service to make it work.
   const bucketName = process.env.FIREBASE_STORAGE_BUCKET?.trim();
   if (!bucketName) {
     throw new AppError(

@@ -1,3 +1,6 @@
+/*
+  the main structure of the page to allow each entry to be visible
+*/
 import { useEffect, useMemo, useState } from 'react'
 import { StarRating } from './components/StarRating'
 import './App.css'

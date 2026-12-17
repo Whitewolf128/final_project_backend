@@ -9,6 +9,7 @@ import { Character } from "../models/characterModel";
  * @param res  - The express Response
  * @param next - The express middleware chaining function
  */
+//get all character controller function
 export const getAllCharactersController = async (
     req: Request,
     res: Response,
@@ -32,6 +33,7 @@ export const getAllCharactersController = async (
  * @param res  - The express Response
  * @param next - The express middleware chaining function
  */
+// the create character controller function to allow all the properties to pass through.
 export const createCharacterController = async (
     req: Request,
     res: Response,
@@ -80,6 +82,7 @@ export const createCharacterController = async (
  * @param res  - The express Response
  * @param next - The express middleware chaining function
  */
+//Update character controller using a get by id to get specific characters then pass all properties of character
 export const updateCharacterController = async (
     req: Request,
     res: Response,
@@ -115,6 +118,7 @@ export const updateCharacterController = async (
     }
 };
 
+// rate character to allow further rating function to pass the rating property to the index so it could display the given rating and update from the page.
 export const rateCharacterController = async (
     req: Request,
     res: Response,
@@ -142,6 +146,7 @@ export const rateCharacterController = async (
  * @param res  - The express Response
  * @param next - The express middleware chaining function
  */
+// delete character controller using a get by id to get specific characters then pass all properties of character so it could remove them.
 export const deleteCharacterController = async (
     req: Request,
     res: Response,
@@ -159,6 +164,7 @@ export const deleteCharacterController = async (
     }
 };
 
+// get a character by its id controller to allow users to display a specific character by its unique identification.
 export const getCharacterByIdController = async (
     req: Request,
     res: Response,

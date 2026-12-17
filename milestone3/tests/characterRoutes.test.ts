@@ -4,6 +4,23 @@ import app from "../src/app";
 import * as characterController from "../src/api/v1/controllers/characterController";
 import { HTTP_STATUS } from "../src/constants/httpConstants";
 import { jest, describe, afterEach, it, expect } from "@jest/globals";
+jest.mock("../config/firebaseConfig", () => ({
+    auth: {
+        verifyIdToken: jest.fn(),
+    },
+}));
+jest.mock("../src/api/v1/middleware/authenticate", () => ({
+    __esModule: true,
+    default: jest.fn((_req: Request, _res: Response, next: () => void) => next()),
+}));
+jest.mock("../src/api/v1/middleware/authorize", () => ({
+    __esModule: true,
+    default: jest.fn(() => (
+        _req: Request,
+        _res: Response,
+        next: () => void
+    ) => next()),
+}));
 jest.mock("../src/api/v1/controllers/characterController", () => ({
     getAllCharactersController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.OK).send()),
     createCharacterController: jest.fn((_req: Request, res: Response) => res.status(HTTP_STATUS.CREATED).send()),
