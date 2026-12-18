@@ -6,13 +6,27 @@ Firebase.
 
 ## Run locally
 
-Start the backend from `milestone2` in one terminal:
+Start the backend from `milestone3` in one terminal:
 
 ```powershell
 npm start
 ```
 
-Start the frontend from `milestone2\frontend` in another terminal:
+In `milestone3\frontend`, create a `.env.local` file with your Firebase web app
+configuration:
+
+```text
+VITE_FIREBASE_API_KEY=<web-api-key>
+VITE_FIREBASE_AUTH_DOMAIN=<project-id>.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=<project-id>
+VITE_FIREBASE_APP_ID=<web-app-id>
+```
+
+Enable Email/Password sign-in in Firebase Authentication. The signed-in account
+must have an `admin`, `manager`, or `officer` role claim to view characters;
+only `admin` and `manager` accounts can save ratings.
+
+Start the frontend in another terminal:
 
 ```powershell
 npm install
@@ -22,8 +36,10 @@ npm run dev
 Open the local URL printed by Vite. Its development server proxies `/api`
 requests to the backend at `http://localhost:3000`.
 
-The backend must be configured to connect to Firebase before saving ratings.
-The frontend does not connect to Firebase directly.
+Open the local URL printed by Vite and sign in with a Firebase account. Vite
+proxies `/api` requests to the backend at `http://localhost:3000`. The frontend
+uses the Firebase web SDK to obtain an ID token for protected API requests; it
+does not access Firestore directly.
 
 ## Character photos
 
@@ -50,6 +66,7 @@ star sends the chosen rating, from 0.25 to 5, to:
 ```http
 PATCH /api/v1/characters/:id/rating
 Content-Type: application/json
+Authorization: Bearer <firebase-id-token>
 
 {"rating": 4.25}
 ```

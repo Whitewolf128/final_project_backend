@@ -64,6 +64,63 @@ Styled the page wwith colour for neatness and the page with margins and paddings
   font-size: 0.9rem;
 }
 
+.account-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: #69766d;
+  font-size: 0.9rem;
+}
+
+.account-bar button,
+.sign-in-form button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #315d3d;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.sign-in-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.sign-in-form {
+  display: grid;
+  width: min(100%, 420px);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.sign-in-form label {
+  display: grid;
+  gap: 6px;
+  color: #35443a;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.sign-in-form input {
+  min-height: 44px;
+  border: 1px solid #d4ddd4;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+  color: #18251f;
+}
+
+.sign-in-form input:focus-visible,
+.sign-in-form button:focus-visible,
+.account-bar button:focus-visible {
+  outline: 3px solid #b6d6ba;
+  outline-offset: 2px;
+}
+
 .search-field input {
   width: min(280px, 42vw);
   min-height: 44px;
@@ -98,10 +155,11 @@ Styled the page wwith colour for neatness and the page with margins and paddings
 .character-photo {
   display: block;
   width: 100%;
-  max-height: 240px;
+  height: 240px;
   margin-bottom: 16px;
   border-radius: 10px;
-  object-fit: cover;
+  background: #f3f6f1;
+  object-fit: contain;
 }
 
 .photo-upload {
